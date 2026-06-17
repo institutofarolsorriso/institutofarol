@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Farol – Ciência, Educação e Cultura pela Vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #0F6E56;
+    --verde-claro: #E1F5EE;
+    --verde-medio: #1D9E75;
+    --dourado: #BA7517;
+    --dourado-claro: #FAEEDA;
+    --azul: #185FA5;
+    --azul-claro: #E6F1FB;
+    --texto: #1a1a1a;
+    --texto-mudo: #555;
+    --borda: #e0e0e0;
+    --fundo: #fafaf8;
+    --branco: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--borda);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    backdrop-filter: blur(6px);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--verde);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--verde); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--texto-mudo); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--verde); }
+  .nav-cta {
+    background: var(--verde); color: white; border: none;
+    padding: 8px 20px; border-radius: 24px; font-size: 14px; font-weight: 500;
+    cursor: pointer; text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #0a4f3d; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: linear-gradient(160deg, #f0faf6 0%, #e8f7f2 40%, #faf8f0 100%);
+    padding: 100px 2rem 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(29,158,117,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .hero-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--verde-medio); margin-bottom: 1rem; }
+  .hero-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0a3d2e;
+    margin-bottom: 1.5rem;
+  }
+  .hero-titulo span { color: var(--verde-medio); }
+  .hero-subtitulo { font-size: 18px; color: var(--texto-mudo); margin-bottom: 2.5rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primario {
+    background: var(--verde); color: white;
+    padding: 14px 28px; border-radius: 28px; text-decoration: none;
+    font-weight: 600; font-size: 15px; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primario:hover { background: #0a4f3d; transform: translateY(-1px); }
+  .btn-secundario {
+    border: 1.5px solid var(--verde); color: var(--verde);
+    padding: 14px 28px; border-radius: 28px; text-decoration: none;
+    font-weight: 600; font-size: 15px; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secundario:hover { background: var(--verde-claro); }
+  .hero-visual {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .hero-card {
+    background: white; border-radius: 16px;
+    border: 1px solid rgba(29,158,117,0.2);
+    padding: 20px 24px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .hero-card-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 22px;
+  }
+  .hero-card-icon.verde { background: var(--verde-claro); }
+  .hero-card-icon.dourado { background: var(--dourado-claro); }
+  .hero-card-icon.azul { background: var(--azul-claro); }
+  .hero-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: #0a3d2e; }
+  .hero-card p { font-size: 13px; color: var(--texto-mudo); line-height: 1.5; }
+
+  /* SEÇÕES GERAIS */
+  section { padding: 80px 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .secao-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700; color: #0a3d2e;
+    margin-bottom: 1rem;
+  }
+  .secao-subtitulo { font-size: 17px; color: var(--texto-mudo); max-width: 600px; margin-bottom: 3rem; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--verde-medio); margin-bottom: 0.75rem; display: block; }
+
+  /* BANNER URGENTE */
+  .banner-urgente {
+    background: #0a3d2e; color: white;
+    padding: 24px 2rem; text-align: center;
+  }
+  .banner-urgente p { font-size: 16px; }
+  .banner-urgente strong { color: #5DCAA5; }
+  .banner-urgente a { color: #FAC775; font-weight: 600; text-decoration: none; }
+  .banner-urgente a:hover { text-decoration: underline; }
+
+  /* SOBRE */
+  .sobre { background: white; }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .sobre-texto p { font-size: 16px; color: var(--texto-mudo); margin-bottom: 1rem; }
+  .sobre-pilares { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 2rem; }
+  .pilar {
+    background: var(--verde-claro); border-radius: 12px;
+    padding: 16px; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .pilar-icone { font-size: 20px; }
+  .pilar p { font-size: 13px; font-weight: 500; color: #0a3d2e; }
+  .sobre-citacao {
+    background: var(--verde-claro);
+    border-left: 4px solid var(--verde-medio);
+    border-radius: 0 12px 12px 0;
+    padding: 24px 28px;
+  }
+  .sobre-citacao blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-style: italic;
+    color: #0a3d2e; line-height: 1.5; margin-bottom: 12px;
+  }
+  .sobre-citacao cite { font-size: 13px; color: var(--texto-mudo); }
+  .sobre-numeros { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 2rem; }
+  .numero-card { text-align: center; padding: 20px; background: #f0faf6; border-radius: 12px; }
+  .numero-card .num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--verde); }
+  .numero-card .leg { font-size: 12px; color: var(--texto-mudo); margin-top: 4px; }
+
+  /* PRÓ-VIDA */
+  .pro-vida { background: var(--fundo); }
+  .pro-vida-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+  .pro-vida-card {
+    background: white; border-radius: 16px;
+    border: 1px solid var(--borda); padding: 28px 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pro-vida-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .pv-icon { font-size: 36px; margin-bottom: 14px; }
+  .pv-titulo { font-size: 17px; font-weight: 600; color: #0a3d2e; margin-bottom: 10px; }
+  .pv-texto { font-size: 14px; color: var(--texto-mudo); line-height: 1.65; }
+
+  /* NÃO ABORTE */
+  .nao-aborte { background: #fff8f0; }
+  .nao-aborte-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .nao-aborte-titulo { color: #6b2f00; }
+  .motivo-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .motivo-item {
+    background: white; border-radius: 12px;
+    border: 1px solid rgba(186,117,23,0.2);
+    padding: 16px 20px; display: flex; align-items: flex-start; gap: 12px;
+  }
+  .motivo-item .ico { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .motivo-item strong { display: block; font-size: 14px; font-weight: 600; color: #6b2f00; margin-bottom: 2px; }
+  .motivo-item p { font-size: 13px; color: var(--texto-mudo); }
+  .apoio-box {
+    background: var(--dourado-claro); border-radius: 16px;
+    padding: 28px; border: 1px solid rgba(186,117,23,0.25);
+  }
+  .apoio-box h3 { font-family: 'Playfair Display', serif; font-size: 22px; color: #6b2f00; margin-bottom: 16px; }
+  .apoio-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .apoio-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dourado); flex-shrink: 0; margin-top: 7px; }
+  .apoio-item p { font-size: 14px; color: #5a3a00; }
+  .crisis-box {
+    background: #fff3f3; border: 1.5px solid #f09595;
+    border-radius: 12px; padding: 20px 24px; margin-top: 24px;
+  }
+  .crisis-box h4 { font-size: 15px; font-weight: 600; color: #7a1515; margin-bottom: 8px; }
+  .crisis-box p { font-size: 13px; color: #7a1515; line-height: 1.6; }
+  .crisis-box a { color: #7a1515; font-weight: 700; }
+
+  /* DOAÇÃO / ADOÇÃO */
+  .adocao { background: white; }
+  .adocao-intro { font-size: 17px; color: var(--texto-mudo); margin-bottom: 2.5rem; max-width: 700px; }
+  .passos { display: flex; flex-direction: column; gap: 0; }
+  .passo {
+    display: flex; gap: 24px; align-items: flex-start;
+    padding: 24px 0; border-bottom: 1px solid var(--borda);
+    position: relative;
+  }
+  .passo:last-child { border-bottom: none; }
+  .passo-num {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--verde); color: white;
+    font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .passo-content h3 { font-size: 16px; font-weight: 600; color: #0a3d2e; margin-bottom: 6px; }
+  .passo-content p { font-size: 14px; color: var(--texto-mudo); line-height: 1.65; }
+  .passo-content .destaque {
+    background: var(--verde-claro); border-radius: 8px;
+    padding: 10px 14px; margin-top: 10px; font-size: 13px; color: #0a3d2e;
+    border-left: 3px solid var(--verde);
+  }
+  .aviso-legal {
+    background: var(--azul-claro); border-radius: 12px;
+    border: 1px solid #b5d4f4; padding: 20px 24px; margin-top: 2.5rem;
+  }
+  .aviso-legal h4 { font-size: 14px; font-weight: 600; color: #042c53; margin-bottom: 6px; }
+  .aviso-legal p { font-size: 13px; color: #185fa5; line-height: 1.65; }
+
+  /* APOIO EMOCIONAL */
+  .apoio-emocional { background: var(--fundo); }
+  .apoio-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+  .apoio-card {
+    background: white; border-radius: 16px;
+    border: 1px solid var(--borda); padding: 28px 24px;
+  }
+  .apoio-card h3 { font-size: 17px; font-weight: 600; color: #0a3d2e; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .apoio-card p { font-size: 14px; color: var(--texto-mudo); line-height: 1.65; }
+  .apoio-card ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .apoio-card ul li { font-size: 14px; color: var(--texto-mudo); padding-left: 16px; position: relative; }
+  .apoio-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--verde); font-weight: 600; }
+
+  /* FUNDADORES */
+  .fundadores { background: white; }
+  .fundadores-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+  .fundador-card {
+    background: var(--fundo); border-radius: 16px;
+    padding: 20px; text-align: center;
+    border: 1px solid var(--borda);
+  }
+  .fundador-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--verde); color: white;
+    font-family: 'Playfair Display', serif; font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+  }
+  .fundador-nome { font-size: 14px; font-weight: 600; color: #0a3d2e; }
+  .fundador-cargo { font-size: 12px; color: var(--verde-medio); margin-top: 3px; }
+  .fundador-prof { font-size: 12px; color: var(--texto-mudo); margin-top: 2px; }
+
+  /* CONTATO */
+  .contato { background: #0a3d2e; color: white; }
+  .contato .secao-titulo { color: white; }
+  .contato .secao-subtitulo { color: rgba(255,255,255,0.7); }
+  .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 2rem; }
+  .contato-info h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: #5DCAA5; }
+  .contato-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .contato-item .ico { font-size: 20px; flex-shrink: 0; }
+  .contato-item p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+  .contato-item strong { display: block; color: white; }
+  .contato-form { display: flex; flex-direction: column; gap: 12px; }
+  .contato-form input, .contato-form textarea, .contato-form select {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px; padding: 12px 16px; color: white; font-size: 14px; font-family: 'Inter', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .contato-form input::placeholder, .contato-form textarea::placeholder { color: rgba(255,255,255,0.5); }
+  .contato-form input:focus, .contato-form textarea:focus, .contato-form select:focus { border-color: #5DCAA5; }
+  .contato-form textarea { min-height: 100px; resize: vertical; }
+  .contato-form select option { background: #0a3d2e; }
+  .contato-form button {
+    background: var(--verde-medio); color: white; border: none;
+    padding: 13px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .contato-form button:hover { background: #159e74; }
+
+  /* FOOTER */
+  footer {
+    background: #060f0c; color: rgba(255,255,255,0.6);
+    padding: 28px 2rem; text-align: center; font-size: 13px;
+  }
+  footer strong { color: rgba(255,255,255,0.9); }
+  footer a { color: #5DCAA5; text-decoration: none; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero-content, .sobre-grid, .nao-aborte-inner, .adocao-grid, .contato-grid { grid-template-columns: 1fr; }
+    .pro-vida-grid, .apoio-grid, .fundadores-grid { grid-template-columns: 1fr 1fr; }
+    .sobre-pilares { grid-template-columns: 1fr; }
+    .sobre-numeros { grid-template-columns: repeat(3,1fr); }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 60px 1.25rem; }
+  }
+  @media (max-width: 480px) {
+    .pro-vida-grid, .apoio-grid, .fundadores-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 19h20L12 2zm0 4l6.5 11h-13L12 6z"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">Farol</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#pro-vida">Pró-Vida</a></li>
+    <li><a href="#apoio">Apoio</a></li>
+    <li><a href="#adocao">Doação Legal</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Preciso de ajuda</a>
+</nav>
+
+<!-- BANNER URGENTE -->
+<div class="banner-urgente">
+  <p>🆘 Em crise? <strong>Você não está sozinha.</strong> Ligue agora: <a href="tel:188">188 – CVV</a> &nbsp;|&nbsp; <a href="tel:1909">1909 – Disque Saúde</a> &nbsp;|&nbsp; <a href="tel:100">100 – Direitos Humanos</a></p>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div>
+      <p class="hero-eyebrow">Instituto de Ciência, Educação e Cultura</p>
+      <h1 class="hero-titulo">Toda vida tem <span>sentido</span> e merece ser vivida</h1>
+      <p class="hero-subtitulo">O Farol é um farol de esperança. Oferecemos informação, acolhimento e caminhos concretos para mães e famílias que enfrentam uma gravidez difícil.</p>
+      <div class="hero-btns">
+        <a href="#apoio" class="btn-primario">Quero ajuda agora</a>
+        <a href="#adocao" class="btn-secundario">Entender a adoção</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon verde">💚</div>
+        <div>
+          <h3>Apoio emocional gratuito</h3>
+          <p>Psicoterapia, logoterapia e acolhimento para mães em situação de vulnerabilidade.</p>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon dourado">⚖️</div>
+        <div>
+          <h3>Informação jurídica clara</h3>
+          <p>Entenda seus direitos e os passos legais para a entrega voluntária para adoção.</p>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon azul">🤝</div>
+        <div>
+          <h3>Rede de suporte real</h3>
+          <p>Conectamos famílias a recursos, casa, alimentos, saúde e assistência social.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-texto">
+        <span class="eyebrow">Quem somos</span>
+        <h2 class="secao-titulo">O Farol ilumina caminhos onde há escuridão</h2>
+        <p>O Instituto Farol — Instituto de Ciência, Educação e Cultura — é uma associação sem fins lucrativos, registrada em Sorriso/MT, dedicada à defesa da vida em todas as suas fases: da concepção à morte natural.</p>
+        <p>Fundamentados na filosofia clássica, no Direito Natural e na logoterapia e análise existencial de Viktor Frankl, acreditamos que toda vida carrega um sentido intrínseco, mesmo nas circunstâncias mais difíceis.</p>
+        <div class="sobre-pilares">
+          <div class="pilar"><span class="pilar-icone">🔬</span><p>Ciência e pesquisa sobre a vida</p></div>
+          <div class="pilar"><span class="pilar-icone">📚</span><p>Educação e filosofia clássica</p></div>
+          <div class="pilar"><span class="pilar-icone">🧠</span><p>Logoterapia de Viktor Frankl</p></div>
+          <div class="pilar"><span class="pilar-icone">🌿</span><p>Direito Natural e dignidade humana</p></div>
+        </div>
+        <div class="sobre-numeros">
+          <div class="numero-card"><div class="num">2025</div><div class="leg">Fundado em</div></div>
+          <div class="numero-card"><div class="num">6</div><div class="leg">Fundadores</div></div>
+          <div class="numero-card"><div class="num">∞</div><div class="leg">Vidas que importam</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sobre-citacao">
+          <blockquote>"A vida tem sentido em todas as circunstâncias, mesmo nas mais miseráveis."</blockquote>
+          <cite>— Viktor Frankl, fundador da Logoterapia e Análise Existencial</cite>
+        </div>
+        <div style="margin-top:24px; background:#f0faf6; border-radius:16px; padding:24px;">
+          <h3 style="font-size:16px;font-weight:600;color:#0a3d2e;margin-bottom:12px;">Registro oficial</h3>
+          <p style="font-size:13px;color:var(--texto-mudo);line-height:1.7;">
+            Registrado no Cartório do 2º Ofício de Sorriso/MT<br>
+            <strong style="color:#0a3d2e;">Registro nº 3173 · Livro A · Folhas 176–197</strong><br>
+            Data do registro: 14 de novembro de 2025<br>
+            Sede: Rua Bené, nº 321, Sala 03, Centro Sul · Sorriso/MT
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÓ-VIDA -->
+<section class="pro-vida" id="pro-vida">
+  <div class="container">
+    <span class="eyebrow">A favor da vida</span>
+    <h2 class="secao-titulo">Por que toda vida é preciosa</h2>
+    <p class="secao-subtitulo">Informação fundamentada em ciência, filosofia e experiência humana para compreender o valor inestimável de cada pessoa.</p>
+    <div class="pro-vida-grid">
+      <div class="pro-vida-card">
+        <div class="pv-icon">🧬</div>
+        <h3 class="pv-titulo">A ciência confirma: vida começa na concepção</h3>
+        <p class="pv-texto">Desde a fertilização, o embrião possui DNA humano único e completo, com toda a informação genética de um ser humano. Biologicamente, uma nova vida humana se inicia no momento da fecundação.</p>
+      </div>
+      <div class="pro-vida-card">
+        <div class="pv-icon">❤️</div>
+        <h3 class="pv-titulo">O coração bate a partir de 18–22 dias</h3>
+        <p class="pv-texto">Menos de 3 semanas após a concepção, o coração do bebê já começa a bater. Às 8 semanas, todos os órgãos principais estão formados. O bebê responde a estímulos e sente dor a partir de 20 semanas.</p>
+      </div>
+      <div class="pro-vida-card">
+        <div class="pv-icon">🧠</div>
+        <h3 class="pv-titulo">Dignidade humana não depende de circunstâncias</h3>
+        <p class="pv-texto">A filosofia clássica e o Direito Natural ensinam que a dignidade humana é inerente à pessoa — não depende de saúde, capacidade, condição social ou do momento do desenvolvimento.</p>
+      </div>
+      <div class="pro-vida-card">
+        <div class="pv-icon">😢</div>
+        <h3 class="pv-titulo">Síndrome pós-aborto é real e documentada</h3>
+        <p class="pv-texto">Estudos mostram que muitas mulheres que passam por aborto experimentam culpa, depressão, ansiedade, transtorno de estresse pós-traumático e dificuldades em relacionamentos futuros.</p>
+      </div>
+      <div class="pro-vida-card">
+        <div class="pv-icon">🌱</div>
+        <h3 class="pv-titulo">Gravidez difícil não significa vida sem futuro</h3>
+        <p class="pv-texto">Histórias de mães que enfrentaram gestações desafiadoras mostram que crianças criadas em circunstâncias adversas — ou adotadas — florescem e trazem alegria e sentido às suas famílias.</p>
+      </div>
+      <div class="pro-vida-card">
+        <div class="pv-icon">🏠</div>
+        <h3 class="pv-titulo">Existem alternativas concretas e reais</h3>
+        <p class="pv-texto">Casas de acolhida, programas de assistência, bolsas para gestantes, apoio à adoção — há caminhos além do aborto que preservam a vida do bebê e protegem a saúde da mãe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÃO ABORTE / APOIO -->
+<section class="nao-aborte" id="apoio">
+  <div class="container">
+    <div class="nao-aborte-inner">
+      <div>
+        <span class="eyebrow" style="color:#c06000;">Você não está sozinha</span>
+        <h2 class="secao-titulo nao-aborte-titulo">Razões para seguir em frente — e ajuda para isso</h2>
+        <ul class="motivo-list">
+          <li class="motivo-item">
+            <span class="ico">💛</span>
+            <div><strong>Você merece apoio, não abandono</strong><p>Uma gravidez difícil revela a falta de suporte ao redor, não a falta de valor da vida. Você tem direito a ajuda real.</p></div>
+          </li>
+          <li class="motivo-item">
+            <span class="ico">🏥</span>
+            <div><strong>Sua saúde importa — e pode ser cuidada</strong><p>Pré-natal, acompanhamento psicológico e suporte médico existem e são seus direitos. O SUS oferece acompanhamento integral.</p></div>
+          </li>
+          <li class="motivo-item">
+            <span class="ico">⚖️</span>
+            <div><strong>A adoção é uma escolha de amor</strong><p>Se criar o filho não for possível agora, entregar para adoção é um ato de amor e coragem — não de abandono — e existe processo legal para isso.</p></div>
+          </li>
+          <li class="motivo-item">
+            <span class="ico">🤱</span>
+            <div><strong>Muitas mães em situação igual escolheram seguir</strong><p>Mulheres que pareciam não ter saída encontraram apoio, criaram seus filhos e hoje são gratas pela decisão de não abortar.</p></div>
+          </li>
+          <li class="motivo-item">
+            <span class="ico">🔮</span>
+            <div><strong>O futuro é desconhecido — e pode ser lindo</strong><p>Gravidez de estupro, pobreza extrema, malformação fetal — em cada uma dessas situações há histórias de resiliência, amor e superação.</p></div>
+          </li>
+        </ul>
+        <div class="crisis-box">
+          <h4>🚨 Em crise agora? Ligue!</h4>
+          <p><a href="tel:188"><strong>188 – CVV</strong></a> (Centro de Valorização da Vida, 24h gratuito) · <a href="tel:1909"><strong>1909 – Disque Saúde</strong></a> · <a href="tel:100"><strong>100 – Direitos Humanos</strong></a> · <a href="tel:180"><strong>180 – Central da Mulher</strong></a></p>
+        </div>
+      </div>
+      <div>
+        <div class="apoio-box">
+          <h3>O que o Farol oferece gratuitamente</h3>
+          <div class="apoio-item"><div class="dot"></div><p><strong>Escuta e acolhimento:</strong> sem julgamento, com respeito total à sua situação.</p></div>
+          <div class="apoio-item"><div class="dot"></div><p><strong>Orientação em logoterapia:</strong> encontrar sentido mesmo em situações extremas.</p></div>
+          <div class="apoio-item"><div class="dot"></div><p><strong>Informação sobre assistência social:</strong> bolsas, benefícios, casas de acolhida disponíveis.</p></div>
+          <div class="apoio-item"><div class="dot"></div><p><strong>Orientação jurídica:</strong> entenda seus direitos e os da criança.</p></div>
+          <div class="apoio-item"><div class="dot"></div><p><strong>Encaminhamento para adoção:</strong> se essa for sua decisão, orientamos cada passo.</p></div>
+          <div class="apoio-item"><div class="dot"></div><p><strong>Rede de apoio:</strong> conectamos a outras mães, voluntários e parceiros.</p></div>
+          <div style="margin-top:20px;">
+            <a href="#contato" class="btn-primario" style="width:100%;justify-content:center;background:#c06000;">Quero conversar com alguém agora</a>
+          </div>
+        </div>
+        <div style="margin-top:20px;background:white;border-radius:16px;padding:20px;border:1px solid var(--borda);">
+          <h3 style="font-size:15px;font-weight:600;color:#0a3d2e;margin-bottom:12px;">Recursos de assistência no Brasil</h3>
+          <p style="font-size:13px;color:var(--texto-mudo);line-height:1.7;">
+            🏠 <strong>CRAS e CREAS</strong> – Centro de Referência de Assistência Social (gratuito, em todos os municípios)<br><br>
+            👶 <strong>Casa da Gestante</strong> – acolhimento para gestantes em vulnerabilidade<br><br>
+            💊 <strong>SUS – Pré-natal completo</strong> – gratuito em toda rede pública de saúde<br><br>
+            🎁 <strong>Bolsa Família / CadÚnico</strong> – benefícios para famílias de baixa renda<br><br>
+            ⚖️ <strong>Defensoria Pública</strong> – orientação jurídica gratuita
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADOÇÃO LEGAL -->
+<section class="adocao" id="adocao">
+  <div class="container">
+    <span class="eyebrow">Entrega voluntária para adoção</span>
+    <h2 class="secao-titulo">O caminho legal e seguro da doação</h2>
+    <p class="adocao-intro">Se você não pode criar seu filho, entregar para adoção é um ato de amor e responsabilidade. No Brasil, existe um processo legal claro e humanizado que protege você e o bebê. <strong>Não deixe o medo levar a decisões irreversíveis.</strong></p>
+
+    <div class="passos">
+      <div class="passo">
+        <div class="passo-num">1</div>
+        <div class="passo-content">
+          <h3>Procure a Vara da Infância e Juventude</h3>
+          <p>O primeiro passo é ir pessoalmente (ou pedir auxílio do CRAS/CREAS) à Vara da Infância e da Juventude da sua cidade. Você pode ir antes ou depois do nascimento. O atendimento é <strong>gratuito, sigiloso e sem julgamento.</strong></p>
+          <div class="destaque">📍 Em Sorriso/MT: Fórum da Comarca de Sorriso – Av. Brasil, s/n, Centro. O Instituto Farol pode acompanhar você nesse processo.</div>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-num">2</div>
+        <div class="passo-content">
+          <h3>Manifestação voluntária (antes ou durante a gravidez)</h3>
+          <p>A mãe pode manifestar antes do parto sua intenção de entregar o bebê para adoção. Isso garante que o bebê vá diretamente a uma família habilitada, evitando risco de abandono. Você <strong>não precisa sair do hospital sem o bebê clandestinamente</strong> — existe uma forma legal e segura.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-num">3</div>
+        <div class="passo-content">
+          <h3>Período de reflexão garantido por lei (ECA, art. 19-A)</h3>
+          <p>Após o nascimento, a mãe tem até <strong>90 dias para decidir</strong> — podendo retirar sua manifestação e ficar com o bebê. Durante esse período, o bebê fica em família acolhedora. Nenhuma decisão é definitiva de imediato.</p>
+          <div class="destaque">⚖️ Base legal: Lei nº 13.509/2017, que alterou o ECA (Estatuto da Criança e do Adolescente), Art. 19-A – Entrega voluntária.</div>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-num">4</div>
+        <div class="passo-content">
+          <h3>Acompanhamento de equipe técnica</h3>
+          <p>A Vara designará uma equipe multidisciplinar (assistente social, psicólogo) para apoiar a mãe durante todo o processo, ouvir suas razões e garantir que a decisão é livre e esclarecida. <strong>Ninguém pode pressionar você.</strong></p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-num">5</div>
+        <div class="passo-content">
+          <h3>Destituição do poder familiar e colocação em família</h3>
+          <p>Confirmada a decisão, o juiz decreta a destituição do poder familiar e o bebê é inserido no Cadastro Nacional de Adoção (CNA), sendo encaminhado a uma família habilitada. O processo é realizado com prioridade para bebês recém-nascidos.</p>
+          <div class="destaque">👨‍👩‍👧 Há mais de 30.000 famílias habilitadas aguardando no Brasil — seu filho não ficará sem um lar.</div>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-num">6</div>
+        <div class="passo-content">
+          <h3>Sigilo e proteção para a mãe biológica</h3>
+          <p>A identidade da mãe biológica é protegida por sigilo. O processo corre em segredo de Justiça. Você não sofrerá consequências criminais por realizar a entrega voluntária — ao contrário, é um ato previsto e protegido em lei.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aviso-legal">
+      <h4>⚠️ Atenção: abandono é crime — entrega legal é direito</h4>
+      <p>Abandonar um bebê em local público, lixo ou sem comunicar às autoridades é crime (art. 133 do Código Penal). Já a entrega voluntária à Vara da Infância ou ao CREAS <strong>é um direito legal da mãe</strong>, sem punição. Se você não pode cuidar do seu filho, procure ajuda antes de tomar qualquer atitude precipitada. O Farol e o poder público estão disponíveis.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APOIO EMOCIONAL -->
+<section class="apoio-emocional">
+  <div class="container">
+    <span class="eyebrow">Apoio integral</span>
+    <h2 class="secao-titulo">Cuidamos de você em todas as dimensões</h2>
+    <p class="secao-subtitulo">Uma gravidez difícil afeta corpo, mente e espírito. O Farol oferece suporte em cada uma dessas áreas.</p>
+    <div class="apoio-grid">
+      <div class="apoio-card">
+        <h3>🧠 Logoterapia e análise existencial</h3>
+        <p>Baseada no pensamento de Viktor Frankl, ajudamos você a encontrar sentido mesmo nas situações mais dolorosas. A logoterapia não nega a dor — ela ajuda a dar a ela um propósito.</p>
+        <ul>
+          <li>Atendimento individual sigiloso</li>
+          <li>Grupos de apoio para gestantes</li>
+          <li>Acolhimento pós-parto</li>
+          <li>Apoio para famílias</li>
+        </ul>
+      </div>
+      <div class="apoio-card">
+        <h3>👩‍⚕️ Orientação médica e pré-natal</h3>
+        <p>Ajudamos a garantir que você tenha acesso ao pré-natal completo no SUS, exames, medicamentos e acompanhamento durante toda a gestação.</p>
+        <ul>
+          <li>Orientação sobre direitos no SUS</li>
+          <li>Encaminhamento para serviços de saúde</li>
+          <li>Apoio para casos de alto risco</li>
+          <li>Acompanhamento pós-parto</li>
+        </ul>
+      </div>
+      <div class="apoio-card">
+        <h3>⚖️ Orientação jurídica</h3>
+        <p>Entenda seus direitos como mãe, os direitos do bebê e os caminhos legais disponíveis. Sem julgamento, com clareza e respeito.</p>
+        <ul>
+          <li>Direito à entrega voluntária para adoção</li>
+          <li>Licença-maternidade e benefícios trabalhistas</li>
+          <li>Pensão alimentícia paterna</li>
+          <li>Registro de nascimento</li>
+        </ul>
+      </div>
+      <div class="apoio-card">
+        <h3>🏠 Assistência social e material</h3>
+        <p>Conectamos você a recursos concretos: moradia temporária, cesta básica, roupas para bebê, e programas governamentais de apoio a mães em vulnerabilidade.</p>
+        <ul>
+          <li>Encaminhamento ao CRAS/CREAS</li>
+          <li>Casas de acolhida na região</li>
+          <li>Enxoval e suprimentos básicos</li>
+          <li>Inscrição em programas sociais</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRETORIA / FUNDADORES -->
+<section class="fundadores" id="diretoria">
+  <div class="container">
+    <span class="eyebrow">Quem nos compõe</span>
+    <h2 class="secao-titulo">Diretoria Geral — Biênio 2025–2026</h2>
+    <p class="secao-subtitulo">Profissionais de diversas áreas unidos pelo compromisso com a dignidade da vida humana.</p>
+    <div class="fundadores-grid">
+      <div class="fundador-card">
+        <div class="fundador-avatar">MP</div>
+        <div class="fundador-nome">Marcelo Souza Pereira</div>
+        <div class="fundador-cargo">Diretor Geral</div>
+        <div class="fundador-prof">Contador</div>
+      </div>
+      <div class="fundador-card">
+        <div class="fundador-avatar" style="background:#1D9E75;">AR</div>
+        <div class="fundador-nome">Alex Medeiros dos Reis</div>
+        <div class="fundador-cargo">Vice-Diretor Geral</div>
+        <div class="fundador-prof">Professor</div>
+      </div>
+      <div class="fundador-card">
+        <div class="fundador-avatar" style="background:#185FA5;">GC</div>
+        <div class="fundador-nome">Giovano Canan</div>
+        <div class="fundador-cargo">Secretário</div>
+        <div class="fundador-prof">Engenheiro Civil</div>
+      </div>
+      <div class="fundador-card">
+        <div class="fundador-avatar" style="background:#BA7517;">LA</div>
+        <div class="fundador-nome">Leandro Almeida Assunção</div>
+        <div class="fundador-cargo">Tesoureiro</div>
+        <div class="fundador-prof">Médico</div>
+      </div>
+      <div class="fundador-card">
+        <div class="fundador-avatar" style="background:#6b3a00;">IB</div>
+        <div class="fundador-nome">Ivan Bedin</div>
+        <div class="fundador-cargo">Segundo Tesoureiro</div>
+        <div class="fundador-prof">Engenheiro Agrônomo</div>
+      </div>
+      <div class="fundador-card">
+        <div class="fundador-avatar" style="background:#7a1560;">AT</div>
+        <div class="fundador-nome">Aparecida Thiago dos Santos Pereira</div>
+        <div class="fundador-cargo">Fundadora</div>
+        <div class="fundador-prof">Professora</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="container">
+    <span class="eyebrow" style="color:#5DCAA5;">Fale com o Farol</span>
+    <h2 class="secao-titulo">Estamos aqui. Entre em contato.</h2>
+    <p class="secao-subtitulo">Atendimento sigiloso, sem julgamento e totalmente gratuito.</p>
+    <div class="contato-grid">
+      <div class="contato-info">
+        <h3>Informações</h3>
+        <div class="contato-item">
+          <span class="ico">📍</span>
+          <div class="p"><strong>Endereço</strong><p>Rua Bené, nº 321, Sala 03<br>Bairro Centro Sul – Sorriso/MT</p></div>
+        </div>
+        <div class="contato-item">
+          <span class="ico">📞</span>
+          <div><strong>Urgências 24h</strong><p>CVV: <a href="tel:188" style="color:#5DCAA5;">188</a> · Disque Saúde: <a href="tel:1909" style="color:#5DCAA5;">1909</a><br>Central da Mulher: <a href="tel:180" style="color:#5DCAA5;">180</a></p></div>
+        </div>
+        <div class="contato-item">
+          <span class="ico">⏰</span>
+          <div><strong>Atendimento do Instituto</strong><p>Segunda a sexta: 8h às 18h<br>Casos urgentes: encaminhamos 24h</p></div>
+        </div>
+        <div style="margin-top:24px;background:rgba(255,255,255,0.08);border-radius:12px;padding:20px;">
+          <p style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;">
+            🔒 <strong style="color:white;">Sigilo garantido.</strong> Todas as informações compartilhadas com o Instituto Farol são tratadas com absoluta confidencialidade. Nunca compartilharemos seus dados sem seu consentimento.
+          </p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:16px;font-weight:600;color:#5DCAA5;margin-bottom:16px;">Envie uma mensagem</h3>
+        <form class="contato-form" id="form-contato-farol" action="https://formspree.io/f/SEU_CODIGO_AQUI" method="POST">
+          <input type="text" name="nome" placeholder="Seu nome (pode ser anônimo)" />
+          <input type="text" name="contato" placeholder="Telefone ou e-mail (opcional)" />
+          <select name="tipo_ajuda">
+            <option value="" disabled selected>Tipo de ajuda que precisa</option>
+            <option>Preciso de apoio emocional / escuta</option>
+            <option>Quero informações sobre adoção</option>
+            <option>Preciso de assistência social</option>
+            <option>Orientação jurídica</option>
+            <option>Quero ser voluntário(a)</option>
+            <option>Outro assunto</option>
+          </select>
+          <textarea name="mensagem" placeholder="Conte um pouco sobre sua situação (no seu tempo, sem pressa)..."></textarea>
+          <input type="text" name="_gotcha" style="display:none" />
+          <button type="submit">Enviar mensagem ✓</button>
+        </form>
+        <script>
+          document.getElementById('form-contato-farol').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = e.target;
+            const dados = new FormData(form);
+            fetch(form.action, {
+              method: 'POST',
+              body: dados,
+              headers: { 'Accept': 'application/json' }
+            }).then(resposta => {
+              if (resposta.ok) {
+                alert('Mensagem enviada! Em breve nossa equipe entrará em contato. Lembre: em emergências, ligue 188 (CVV) ou 180 (Central da Mulher).');
+                form.reset();
+              } else {
+                alert('Não foi possível enviar agora. Por favor, tente novamente ou ligue 188 (CVV) em caso de urgência.');
+              }
+            }).catch(() => {
+              alert('Não foi possível enviar agora. Por favor, tente novamente ou ligue 188 (CVV) em caso de urgência.');
+            });
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px;">
+    <strong>Instituto Farol</strong> – Instituto de Ciência, Educação e Cultura &nbsp;|&nbsp;
+    CNPJ em registro &nbsp;|&nbsp; Registro nº 3173, Livro A – Cartório do 2º Ofício de Sorriso/MT
+  </p>
+  <p>
+    Sorriso/MT, Brasil &nbsp;·&nbsp;
+    <a href="#inicio">Início</a> &nbsp;·&nbsp;
+    <a href="#sobre">Sobre</a> &nbsp;·&nbsp;
+    <a href="#adocao">Adoção Legal</a> &nbsp;·&nbsp;
+    <a href="#contato">Contato</a>
+  </p>
+  <p style="margin-top:12px;font-size:11px;">
+    Este site é informativo e educativo. Para emergências médicas ligue 192 (SAMU). Para crises: 188 (CVV). Este site não substitui atendimento médico ou jurídico profissional.
+  </p>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.pro-vida-card, .apoio-card, .fundador-card, .hero-card, .passo').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
